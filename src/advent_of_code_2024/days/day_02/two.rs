@@ -1,7 +1,7 @@
 #[allow(unused_imports)]
 use crate::utils::prelude::*;
 
-pub fn run(_input: &str) -> u32 {
+pub fn run(_input: &str) -> u64 {
     _input
         .lines()
         .filter(|line| {
@@ -26,5 +26,5 @@ pub fn run(_input: &str) -> u32 {
                         permutation.iter().all(|(x,y)| x < y)
                     )
                 )
-        }).count() as u32
+        }).count() as u64
 }

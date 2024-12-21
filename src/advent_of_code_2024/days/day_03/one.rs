@@ -1,7 +1,7 @@
 #[allow(unused_imports)]
 use crate::utils::prelude::*;
 
-pub fn run(_input: &str) -> u32 {
+pub fn run(_input: &str) -> u64 {
     let re = Regex::new(r"mul\(\d+,\d+\)").unwrap();
     re.find_iter(_input)
         .map(|instance|
@@ -11,5 +11,5 @@ pub fn run(_input: &str) -> u32 {
                         .collect::<String>().parse::<u32>().unwrap()
                 )
         )
-        .sum()
+        .sum::<u32>() as u64
 }

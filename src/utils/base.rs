@@ -28,7 +28,7 @@ pub fn read_file_to_str(dir: &str) -> String {
     }
 }
 
-pub fn run_solutions(year: u16, day: u8, input: &str, run_case: u8) -> Option<(Option<(u32, Duration)>, Option<(u32, Duration)>)> {
+pub fn run_solutions(year: u16, day: u8, input: &str, run_case: u8) -> Option<(Option<(u64, Duration)>, Option<(u64, Duration)>)> {
     match year {
         2024 => match day {
             1 => Some((
@@ -55,13 +55,17 @@ pub fn run_solutions(year: u16, day: u8, input: &str, run_case: u8) -> Option<(O
                 get_solution(days_2024::day_06::one::run, input, run_case),
                 get_solution(days_2024::day_06::two::run, input, run_case)
             )),
+            7 => Some((
+                get_solution(days_2024::day_07::one::run, input, run_case),
+                get_solution(days_2024::day_07::two::run, input, run_case)
+            )),
             _ => None
         }
         _ => None
     }
 }
 
-pub fn get_solution(solution_fn: fn(&str) -> u32, input: &str, run_case: u8) -> Option<(u32, std::time::Duration)> {
+pub fn get_solution(solution_fn: fn(&str) -> u64, input: &str, run_case: u8) -> Option<(u64, std::time::Duration)> {
     let mut start_time = std::time::Instant::now();
     let result = std::panic::catch_unwind(|| solution_fn(input));
     let mut dur = start_time.elapsed();

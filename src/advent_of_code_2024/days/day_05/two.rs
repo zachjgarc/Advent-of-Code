@@ -1,7 +1,7 @@
 #[allow(unused_imports)]
 use crate::utils::prelude::*;
 
-pub fn run(_input: &str) -> u32 {
+pub fn run(_input: &str) -> u64 {
     let mut input_data = _input.split("\n\n");
     let mut rule_data = HashMap::<u32,HashSet<u32>>::new();
 
@@ -58,5 +58,5 @@ pub fn run(_input: &str) -> u32 {
         result += update.get(update.len() / 2).unwrap()
     }
 
-    result
+    result as u64
 }

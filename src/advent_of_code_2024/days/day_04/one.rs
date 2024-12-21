@@ -1,7 +1,7 @@
 #[allow(unused_imports)]
 use crate::utils::prelude::*;
 
-pub fn run(_input: &str) -> u32 {
+pub fn run(_input: &str) -> u64 {
     let data: Vec<Vec<_>> = _input.lines()
         .map(|line| line.chars().collect()).collect();
 
@@ -32,5 +32,5 @@ pub fn run(_input: &str) -> u32 {
         }
     }
 
-    total
+    total as u64
 }

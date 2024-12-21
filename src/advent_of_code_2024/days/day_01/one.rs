@@ -1,19 +1,23 @@
 #[allow(unused_imports)]
 use crate::utils::prelude::*;
 
-pub fn run(_input: &str) -> u32 {
-    let mut left_list = Vec::new();
-    let mut right_list = Vec::new();
+pub fn run(_input: &str) -> u64 {
+    let mut pairs: Vec<(i32, i32)> = _input
+        .lines()
+        .map(|line| {
+            let mut nums = line.split_whitespace().map(|num| num.parse::<i32>().unwrap());
+            (nums.next().unwrap(), nums.next().unwrap())
+        })
+        .collect();
 
-    for line in _input.lines() {
-        let mut line_data = line.split_whitespace().map(|num| num.parse::<i32>().unwrap());
-        left_list.push(line_data.next().unwrap());
-        right_list.push(line_data.next().unwrap());
-    }
+    pairs.sort_unstable_by_key(|&(left, _)| left);
+    let left_list: Vec<_> = pairs.iter().map(|&(left, _)| left).collect();
+    pairs.sort_unstable_by_key(|&(_, right)| right);
+    let right_list: Vec<_> = pairs.iter().map(|&(_, right)| right).collect();
 
-    left_list.sort();
-    right_list.sort();
-
-    left_list.iter().zip(right_list.iter())
-        .fold(0_i32, |total, (left, right)| total + (left - right).abs()) as u32
+    left_list
+        .iter()
+        .zip(right_list.iter())
+        .map(|(left, right)| (left - right).abs())
+        .sum::<i32>() as u64
 }

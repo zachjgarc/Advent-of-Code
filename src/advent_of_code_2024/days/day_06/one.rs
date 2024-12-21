@@ -1,7 +1,7 @@
 #[allow(unused_imports)]
 use crate::utils::prelude::*;
 
-pub fn run(_input: &str) -> u32 {
+pub fn run(_input: &str) -> u64 {
     let mut map = _input.as_bytes().to_vec();
 
     let orientations = [(-1,0), (0,1), (1,0), (0,-1)];
@@ -39,5 +39,5 @@ pub fn run(_input: &str) -> u32 {
         if pos < 0 { break; }
     }
 
-    unique_visited as u32
+    unique_visited as u64
 }
