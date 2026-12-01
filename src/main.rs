@@ -2,13 +2,14 @@ use clap::{Arg, ArgAction, Command};
 use std::path::Path;
 
 mod advent_of_code_2024;
+mod advent_of_code_2026;
 
 mod utils;
 
 fn main() {
     let matches = Command::new("Advent of Code Runner")
         .version("1.0")
-        .author("Zachary Garcia, zachary_garcia@icloud.com")
+        .author("Zachary Garcia, zachjgarc@gmail.com")
         .about("Runs Advent of Code Solutions")
         .arg(
             Arg::new("inputs")
@@ -28,8 +29,10 @@ fn main() {
                 .short_alias('f')
                 .long("best")
                 .alias("fast")
-                .help("Runs solution ten times, returns fastest and  times")
-                .action(ArgAction::SetTrue)
+                .help("Runs solution N times (default 50), returns fastest time")
+                .num_args(0..=1)
+                .default_missing_value("50")
+                .value_parser(clap::value_parser!(u32).range(1..))
         )
         .arg(
             Arg::new("once")
@@ -42,7 +45,9 @@ fn main() {
 
     let inputs = matches.get_many::<String>("inputs").unwrap().collect::<Vec<_>>();
     let use_test = matches.get_flag("test");
-    let use_best = matches.get_flag("best");
+    let best = matches.get_one::<u32>("best");
+    let use_best = best.is_some();
+    let iterations = best.copied().unwrap_or(50);
     let run_once = matches.get_flag("once");
 
     let run_case: u8 = if !(use_best || run_once) { 0 } else if use_best { 1 } else { 2 };
@@ -53,7 +58,7 @@ fn main() {
                 .parse()
                 .expect("Day must be a valid number (1-25)");
 
-            run_day(*utils::base::CURRENT_YEAR, day, use_test, run_case);
+            run_day(*utils::base::CURRENT_YEAR, day, use_test, run_case, iterations);
         }
         2 => {
             let year: u16 = inputs.get(0).unwrap()
@@ -64,16 +69,16 @@ fn main() {
                 .parse()
                 .expect("Day must be a valid number (1-25)");
 
-            run_day(year, day, use_test, run_case);
+            run_day(year, day, use_test, run_case, iterations);
         }
         _ => unreachable!()
     }
 }
 
-fn run_day(year: u16, day: u8, use_test: bool, run_case: u8) {
+fn run_day(year: u16, day: u8, use_test: bool, run_case: u8, iterations: u32) {
     let year_str: String = utils::base::get_year_str(year);
     let day_str: String = utils::base::get_day_str(day);
-    
+
     let year_dir: String = format!("src/advent_of_code_{}", year_str);
     let day_dir: String = format!("{}/days/day_{}", year_dir, day_str);
 
@@ -116,7 +121,7 @@ fn run_day(year: u16, day: u8, use_test: bool, run_case: u8) {
 
     println!("Running Advent of Code {} day {}...", year, day);
 
-    if let Some((run_data_one, run_data_two)) = utils::base::run_solutions(year, day, input, run_case) {
+    if let Some((run_data_one, run_data_two)) = utils::base::run_solutions(year, day, input, run_case, iterations) {
         if let Some((sol_one, dur_one)) = run_data_one {
             println!("Part one: {}, ran in {:?}", sol_one, dur_one);
         }
@@ -124,7 +129,7 @@ fn run_day(year: u16, day: u8, use_test: bool, run_case: u8) {
         if let Some((sol_two, dur_two)) = run_data_two {
             println!("Part two: {}, ran in {:?}", sol_two, dur_two);
         }
-        
+
         std::process::exit(0);
     } else {
         eprintln!("Runner file likely damaged");

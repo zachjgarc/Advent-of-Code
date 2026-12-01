@@ -3,6 +3,7 @@ use once_cell::sync::Lazy;
 use std::time::Duration;
 
 use crate::advent_of_code_2024::days as days_2024;
+use crate::advent_of_code_2026::days as days_2026;
 
 pub static CURRENT_YEAR: Lazy<u16> = Lazy::new(|| Utc::now().year() as u16);
 
@@ -28,44 +29,51 @@ pub fn read_file_to_str(dir: &str) -> String {
     }
 }
 
-pub fn run_solutions(year: u16, day: u8, input: &str, run_case: u8) -> Option<(Option<(u64, Duration)>, Option<(u64, Duration)>)> {
+pub fn run_solutions(year: u16, day: u8, input: &str, run_case: u8, iterations: u32) -> Option<(Option<(u64, Duration)>, Option<(u64, Duration)>)> {
     match year {
         2024 => match day {
             1 => Some((
-                get_solution(days_2024::day_01::one::run, input, run_case),
-                get_solution(days_2024::day_01::two::run, input, run_case)
+                get_solution(days_2024::day_01::one::run, input, run_case, iterations),
+                get_solution(days_2024::day_01::two::run, input, run_case, iterations)
             )),
             2 => Some((
-                get_solution(days_2024::day_02::one::run, input, run_case),
-                get_solution(days_2024::day_02::two::run, input, run_case)
+                get_solution(days_2024::day_02::one::run, input, run_case, iterations),
+                get_solution(days_2024::day_02::two::run, input, run_case, iterations)
             )),
             3 => Some((
-                get_solution(days_2024::day_03::one::run, input, run_case),
-                get_solution(days_2024::day_03::two::run, input, run_case)
+                get_solution(days_2024::day_03::one::run, input, run_case, iterations),
+                get_solution(days_2024::day_03::two::run, input, run_case, iterations)
             )),
             4 => Some((
-                get_solution(days_2024::day_04::one::run, input, run_case),
-                get_solution(days_2024::day_04::two::run, input, run_case)
+                get_solution(days_2024::day_04::one::run, input, run_case, iterations),
+                get_solution(days_2024::day_04::two::run, input, run_case, iterations)
             )),
             5 => Some((
-                get_solution(days_2024::day_05::one::run, input, run_case),
-                get_solution(days_2024::day_05::two::run, input, run_case)
+                get_solution(days_2024::day_05::one::run, input, run_case, iterations),
+                get_solution(days_2024::day_05::two::run, input, run_case, iterations)
             )),
             6 => Some((
-                get_solution(days_2024::day_06::one::run, input, run_case),
-                get_solution(days_2024::day_06::two::run, input, run_case)
+                get_solution(days_2024::day_06::one::run, input, run_case, iterations),
+                get_solution(days_2024::day_06::two::run, input, run_case, iterations)
             )),
             7 => Some((
-                get_solution(days_2024::day_07::one::run, input, run_case),
-                get_solution(days_2024::day_07::two::run, input, run_case)
+                get_solution(days_2024::day_07::one::run, input, run_case, iterations),
+                get_solution(days_2024::day_07::two::run, input, run_case, iterations)
             )),
             _ => None
-        }
+        },
+        2026 => match day {
+            1 => Some((
+                get_solution(days_2026::day_01::one::run, input, run_case, iterations),
+                get_solution(days_2026::day_01::two::run, input, run_case, iterations)
+            )),
+            _ => None
+        },
         _ => None
     }
 }
 
-pub fn get_solution(solution_fn: fn(&str) -> u64, input: &str, run_case: u8) -> Option<(u64, std::time::Duration)> {
+pub fn get_solution(solution_fn: fn(&str) -> u64, input: &str, run_case: u8, iterations: u32) -> Option<(u64, std::time::Duration)> {
     let mut start_time = std::time::Instant::now();
     let result = std::panic::catch_unwind(|| solution_fn(input));
     let mut dur = start_time.elapsed();
@@ -75,9 +83,9 @@ pub fn get_solution(solution_fn: fn(&str) -> u64, input: &str, run_case: u8) -> 
 
             let mut durations = Vec::<Duration>::new();
 
-            while durations.len() < 50 {
+            while durations.len() < iterations as usize {
                 start_time = std::time::Instant::now();
-                solution_fn(input); // local var
+                std::hint::black_box(solution_fn(std::hint::black_box(input))); // local var
                 dur = start_time.elapsed();
                 durations.push(dur);
             }

@@ -209,7 +209,7 @@ year_matches = {
     for year, block in re.findall(year_pattern, base_rs, re.DOTALL)
 }
 
-base_addition = f"{day} => Some((\n                get_solution(days_{year}::{day_str}::one::run, input, run_case),\n                get_solution(days_{year}::{day_str}::two::run, input, run_case)\n            ))"
+base_addition = f"{day} => Some((\n                get_solution(days_{year}::{day_str}::one::run, input, run_case, iterations),\n                get_solution(days_{year}::{day_str}::two::run, input, run_case, iterations)\n            ))"
 year_arm_exists = year in year_matches.keys()
 day_arm_exists = False
 if not year_arm_exists:
