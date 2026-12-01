@@ -149,7 +149,7 @@ for solution_path in [one_path, two_path]:
 """#[allow(unused_imports)]
 use crate::utils::prelude::*;
 
-pub fn run(_input: &str) -> u32 {
+pub fn run(_input: &str) -> u64 {
     todo!();
 }"""
             )
@@ -225,13 +225,13 @@ for y in sorted_years:
     year_matches[y].sort(key=lambda arm: int(arm.split(" ")[0]))
     year_matches[y].append("_ => None")
 
-updated_match_block = "\n".join(
-    f"        {y} => match day {{\n            {",\n            ".join(year_matches[y])}\n        }}" for y in sorted_years
+updated_match_block = ",\n".join(
+    "        {} => match day {{\n            {}\n        }}".format(y, ",\n            ".join(year_matches[y])) for y in sorted_years
 )
 
 updated_base_rs = re.sub(
     r"(?<=match\syear\s\{\n).*?(?=\n\s*_\s*=>\s*None\n\s*\}\n\})",
-    updated_match_block,
+    updated_match_block + ",",
     base_rs,
     count=1,
     flags=re.DOTALL
